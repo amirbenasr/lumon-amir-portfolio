@@ -16,41 +16,38 @@ const PROJECTS: Project[] = [
   {
     id: "MDR-001",
     codename: "COLD HARBOR",
-    title: "Project One",
+    title: "Caseblink — Senior Software Engineer",
     description:
-      "A brief description of this project. What it does, the problem it solves, and the technologies used in its creation.",
+      "Engineered a high-performance table classifier that served as a core product differentiator, directly contributing to the startup securing $2M in funding. Reduced technical debt by 30\u201340% through rigorous coding standards and TDD. Collaborated with Product, Legal, and AI teams to translate complex regulatory requirements into scalable full-stack features.",
     status: "ACTIVE",
-    tags: ["React", "TypeScript", "Node.js"],
-    link: "#",
+    tags: ["React", "Python", "TDD", "PostgreSQL"],
   },
   {
     id: "MDR-002",
     codename: "DRANESVILLE",
-    title: "Project Two",
+    title: "Dragonchain — Full-Stack Developer",
     description:
-      "A brief description of this project. What it does, the problem it solves, and the technologies used in its creation.",
+      "Spearheaded the development of complex web applications using React and Node.js, delivering high-concurrency features for cross-functional teams. Architected and optimized RESTful APIs and accelerated delivery speed by implementing automated CI/CD pipelines using Travis and S3.",
     status: "COMPLETED",
-    tags: ["Next.js", "PostgreSQL", "Tailwind"],
-    link: "#",
+    tags: ["React", "Node.js", "REST APIs", "CI/CD"],
   },
   {
     id: "MDR-003",
     codename: "TUMWATER",
-    title: "Project Three",
+    title: "Linkia — React Developer",
     description:
-      "A brief description of this project. What it does, the problem it solves, and the technologies used in its creation.",
-    status: "ACTIVE",
-    tags: ["Python", "FastAPI", "Docker"],
-    link: "#",
+      "Developed complex user interfaces using React and Redux, prioritizing performance and high-usability standards. Conducted code reviews and provided technical guidance to junior developers. Collaborated with designers and product managers to deliver with 100% technical accuracy.",
+    status: "COMPLETED",
+    tags: ["React", "Redux", "Code Review"],
   },
   {
     id: "MDR-004",
     codename: "LEXINGTON",
-    title: "Project Four",
+    title: "Siniway — Full-Stack Developer",
     description:
-      "A brief description of this project. What it does, the problem it solves, and the technologies used in its creation.",
+      "Integrated third-party APIs to enhance application functionality across React and Angular projects. Implemented automated testing processes that significantly improved application quality and deployment confidence.",
     status: "CLASSIFIED",
-    tags: ["Three.js", "WebGL", "GLSL"],
+    tags: ["React", "Angular", "APIs", "Testing"],
   },
 ];
 
@@ -73,7 +70,7 @@ function StatusBadge({ status }: { status: Project["status"] }) {
 function ProjectDossier({ project, index }: { project: Project; index: number }) {
   return (
     <motion.div
-      className="relative bg-lumon-white border border-lumon-panel p-6 md:p-8 group"
+      className="relative bg-white border border-lumon-panel/80 p-6 md:p-8 group shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_2px_6px_rgba(0,0,0,0.08),0_12px_32px_rgba(0,0,0,0.06)] transition-shadow duration-300"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
@@ -100,16 +97,16 @@ function ProjectDossier({ project, index }: { project: Project; index: number })
         {project.title}
       </h3>
 
-      <p className="text-sm text-lumon-gray leading-relaxed mb-4">
+      <p className="text-sm text-lumon-gray leading-relaxed mb-5">
         {project.description}
       </p>
 
       {/* Tags */}
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-5">
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="px-2 py-0.5 text-[10px] font-mono tracking-wider text-lumon-gray border border-lumon-panel bg-lumon-panel/30"
+            className="px-2.5 py-1 text-[10px] font-mono tracking-wider text-lumon-gray border border-lumon-panel bg-lumon-panel/30"
           >
             {tag}
           </span>
@@ -131,7 +128,7 @@ function ProjectDossier({ project, index }: { project: Project; index: number })
       {/* Classified stamp overlay */}
       {project.status === "CLASSIFIED" && (
         <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 classified-stamp text-lg pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 classified-stamp text-xl pointer-events-none"
           initial={{ scale: 3, opacity: 0, rotate: -15 }}
           whileInView={{ scale: 1, opacity: 0.7, rotate: -15 }}
           transition={{ duration: 0.4, delay: index * 0.15 + 0.3 }}
@@ -146,8 +143,8 @@ function ProjectDossier({ project, index }: { project: Project; index: number })
 
 export default function ActiveAssignments() {
   return (
-    <section id="assignments" className="bg-lumon-white py-20 md:py-32 px-6">
-      <div className="max-w-4xl mx-auto">
+    <section id="assignments" className="bg-lumon-panel/40 py-20 md:py-32 px-6 lg:px-12">
+      <div className="max-w-6xl mx-auto">
         {/* Section header */}
         <motion.div
           className="mb-16 text-center"

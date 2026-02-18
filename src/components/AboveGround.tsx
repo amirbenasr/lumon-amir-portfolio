@@ -28,7 +28,7 @@ export default function AboveGround() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.5, delay: 0.3 }}
         >
-          Amir Ben Asr
+          Amir Ben Nasr
         </motion.h1>
 
         <motion.p
@@ -37,7 +37,7 @@ export default function AboveGround() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.5, delay: 0.8 }}
         >
-          Software Engineer
+          Senior Full-Stack Developer
         </motion.p>
       </motion.div>
 
